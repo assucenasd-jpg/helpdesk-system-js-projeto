@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Help Desk Básico</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__row">
+      <h1>Help Desk</h1>
+
+      <div class="header__stats" id="stats">
+        <!-- preenchido via JS -->
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <!-- Formulário -->
+    <section class="card">
+      <h2>Abrir chamado</h2>
+
+      <form id="ticketForm" class="form">
+        <div class="form__row">
+          <label>
+            Título
+            <input type="text" id="title" placeholder="Ex.: Sem internet" required />
+          </label>
+        </div>
+
+        <div class="form__row">
+          <label>
+            Descrição
+            <textarea id="description" rows="4" placeholder="Descreva o problema..." required></textarea>
+          </label>
+        </div>
+
+        <div class="form__row form__row--cols">
+          <label>
+            Categoria
+            <select id="category" required>
+              <option value="">Selecione</option>
+              <option>Rede</option>
+              <option>Computador</option>
+              <option>Sistema</option>
+              <option>Impressora</option>
+              <option>Outros</option>
+            </select>
+          </label>
+
+          <label>
+            Prioridade
+            <select id="priority" required>
+              <option value="">Selecione</option>
+              <option>Baixa</option>
+              <option>Média</option>
+              <option>Alta</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form__row">
+          <label>
+            Solicitante
+            <input type="text" id="requester" placeholder="Nome de quem abriu" required />
+          </label>
+        </div>
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Criar chamado</button>
+          <button type="button" class="btn" id="resetBtn">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Lista / Filtros -->
+    <section class="card">
+      <div class="section__header">
+        <h2>Chamados</h2>
+
+        <div class="filters">
+          <select id="statusFilter">
+            <option value="ALL">Todos</option>
+            <option value="ABERTO">Abertos</option>
+            <option value="EM_ANDAMENTO">Em andamento</option>
+            <option value="FINALIZADO">Finalizados</option>
+          </select>
+
+          <input id="searchInput" type="search" placeholder="Buscar por título/solicitante..." />
+          <button class="btn" id="clearStorageBtn" title="Apaga todos os dados (cuidado!)">Zerar</button>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table" aria-label="Lista de chamados">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>Prioridade</th>
+              <th>Status</th>
+              <th>Abertura</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="ticketsTbody">
+            <!-- linhas via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Modal Detalhes -->
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal__content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__header">
+          <h3 id="modalTitle">Detalhes do Chamado</h3>
+          <button class="iconBtn" id="closeModalBtn" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal__body" id="modalBody">
+          <!-- preenchido via JS -->
+        </div>
+
+        <div class="modal__footer">
+          <button class="btn" id="modalCancelBtn">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
